@@ -53,3 +53,6 @@ sudo docker exec -it intelli-roster-dev python process_roster.py
 
 # 3. Upsert data to Azure Cosmos DB NoSQL
 sudo docker exec -it intelli-roster-dev python upload_to_cosmos.py
+
+# 4. The Azure AI Search Integration
+sudo docker exec -it intelli-roster-dev python azure_search_integration.py
