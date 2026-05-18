@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  roster-app:
+    build: .
+    container_name: intelli-roster-dev
+    ports:
+      - "8888:8888" # JupyterLab port
+    volumes:
+      - .:/app # Maps your local folder to /app inside the container
+    depends_on:
+      - cosmos-emulator
+    environment:
+      - SPARK_LOCAL_IP=127.0.0.1
+
+  cosmos-emulator:
+    image: mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:latest
+    container_name: cosmos-emulator
+    tty: true
+    ports:
+      - "8081:8081" # Cosmos DB local port
+      - "10251-10254:10251-10254"
+    environment:
+      - AZURE_COSMOS_EMULATOR_PARTITION_COUNT=3
+      - AZURE_COSMOS_EMULATOR_ENABLE_DATA_PERSISTENCE=true
